@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Maintenance Advisory System</title>
+
+<style>
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+}
+
+header {
+    background: #0a58ca;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.login-box, section {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.login-box {
+    width: 360px;
+    margin: 100px auto;
+    padding: 30px;
+}
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0a58ca;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #084298;
+}
+
+.page {
+    display: none;
+    padding: 30px;
+}
+
+h3 {
+    color: #0a58ca;
+}
+
+ul {
+    line-height: 1.8;
+}
+
+.logout {
+    background: #dc3545;
+}
+
+.contact {
+    background: #f8f9fa;
+    border-left: 5px solid #0a58ca;
+    padding: 15px;
+}
+
+footer {
+    background: #0a58ca;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.error {
+    color: red;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Computer Maintenance Advisory System</h1>
+<p>Improving Device Performance, Security & Lifespan</p>
+</header>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginPage">
+<h2>User Login</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="error" id="errorMsg"></p>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page" id="mainPage">
+
+<section>
+<h3 id="welcome"></h3>
+<p>
+This system provides educational guidance on how users can properly
+maintain their electronic devices to achieve efficiency, security,
+and durability.
+</p>
+</section>
+
+<section>
+<h3>Importance of Computer Maintenance</h3>
+<ul>
+<li>Improves speed and system performance</li>
+<li>Prevents unexpected breakdowns</li>
+<li>Protects data from loss and cyber threats</li>
+<li>Ensures safe and reliable operation</li>
+<li>Reduces maintenance and replacement costs</li>
+<li>Extends device lifespan</li>
+</ul>
+</section>
+
+<section>
+<h3>Maintenance Schedule Checklist</h3>
+<ul>
+<li><b>Daily:</b> Proper shutdown, avoid overheating</li>
+<li><b>Weekly:</b> Scan for viruses, delete temporary files</li>
+<li><b>Monthly:</b> Software updates, backup important data</li>
+<li><b>Yearly:</b> Hardware inspection and deep cleaning</li>
+</ul>
+</section>
+
+<section>
+<h3>Device Maintenance Advice</h3>
+<select onchange="showAdvice(this.value)">
+<option value="">Select Device</option>
+<option value="laptop">Laptop</option>
+<option value="desktop">Desktop</option>
+<option value="phone">Mobile Phone</option>
+</select>
+
+<div id="advice"></div>
+</section>
+
+<section>
+<h3>Do’s and Don’ts of Device Maintenance</h3>
+<ul>
+<li>✔ Do keep your software updated</li>
+<li>✔ Do use antivirus protection</li>
+<li>❌ Don’t expose devices to heat or liquid</li>
+<li>❌ Don’t install unknown applications</li>
+</ul>
+</section>
+
+<section>
+<h3>Security Best Practices</h3>
+<ul>
+<li>Use strong passwords</li>
+<li>Enable screen locks</li>
+<li>Avoid public Wi-Fi for sensitive tasks</li>
+<li>Backup data regularly</li>
+</ul>
+</section>
+
+<section>
+<h3>User Feedback</h3>
+<textarea placeholder="Leave your feedback or questions here..."></textarea>
+<button>Submit Feedback</button>
+</section>
+
+<section class="contact">
+<h3>Contact Us</h3>
+<p>
+For more advice, contact:
+<br>
+📧 <a href="mailto:isayusufyankari@gmail.com">
+isayusufyankari@gmail.com</a>
+</p>
+</section>
+
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<footer>
+<p>© 2025 Computer Maintenance Advisory System</p>
+</footer>
+
+<script>
+function login() {
+    let user = username.value;
+    let pass = password.value;
+
+    if (user === "admin" && pass === "1234") {
+        loginPage.style.display = "none";
+        mainPage.style.display = "block";
+        welcome.innerText = "Welcome, " + user + " 👋";
+    } else {
+        errorMsg.innerText = "Invalid username or password";
+    }
+}
+
+function logout() {
+    mainPage.style.display = "none";
+    loginPage.style.display = "block";
+    username.value = "";
+    password.value = "";
+    errorMsg.innerText = "";
+}
+
+function showAdvice(device) {
+    let text = "";
+    if (device === "laptop")
+        text = "<ul><li>Clean vents</li><li>Avoid overheating</li><li>Use cooling pads</li></ul>";
+    if (device === "desktop")
+        text = "<ul><li>Clean internal dust</li><li>Use UPS</li><li>Check cables</li></ul>";
+    if (device === "phone")
+        text = "<ul><li>Avoid unknown apps</li><li>Update software</li><li>Protect battery</li></ul>";
+    advice.innerHTML = text;
+}
+</script>
+
+</body>
+</html>
